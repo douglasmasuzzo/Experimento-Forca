@@ -10,4 +10,11 @@ Jogo da forca multiplataforma, pensado primeiro para o smartphone.
 - `npm run build`: versão de produção
 
 ## Camadas
-`domain` (regras), `application` (casos de uso), `infrastructure` (dados) e `ui` (telas).
+| Nome | Função | Descrição |
+| --- | --- | --- |
+| `domain` | Regras | Regras do jogo: palpites, erros, palavra oculta, vitória e derrota. Não depende das outras camadas nem do React. |
+| `application` | Casos de uso | Inicia uma partida, sorteando a palavra, e define o contrato `WordRepository`. Depende de `domain`. |
+| `infrastructure` | Dados | Implementa o contrato `WordRepository` com uma lista local de palavras. Depende de `application`. |
+| `ui` | Telas | Componentes React e estilos: exibe a partida e recebe os toques. Depende de `application` e `domain`. |
+
+O arquivo `src/main.tsx` conecta as camadas, entregando a lista de palavras à interface.
