@@ -22,3 +22,10 @@ button {
   min-height: 2.75rem;
   font: inherit;
 }
+.gallows {
+  heigth: 10rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-witdh: 4;
+  stroke-linecap: round;
+}

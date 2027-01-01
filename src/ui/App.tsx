@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { startGame, type WordRepository } from '../application/startGame'
 import { MAX_ERRORS, errorCount, guess, maskedWord, status } from '../domain/game'
 import './app.css'
+import { Gallows } from './Gallows'
 
 export function App({ words }: { words: WordRepository }) {
   const [game, setGame] = useState(() => startGame(words))
@@ -10,6 +11,7 @@ export function App({ words }: { words: WordRepository }) {
   return (
     <main>
       <h1>Forca</h1>
+      <Gallows errors={errorCount(game)}/> 
       <p>
         Erros: {errorCount(game)} de {MAX_ERRORS}
       </p>
