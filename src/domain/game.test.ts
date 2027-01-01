@@ -17,4 +17,10 @@ describe('forca', () => {
     expect(status(play('CASA', 'bdefg'))).toBe('playing')
     expect(status(play('CASA', 'bdefgh'))).toBe('lost')
   })
+  it('mostra espaço e hífen desde o início', () => {
+    expect(maskedWord(createGame('A-B C'))).toEqual(['_', '-', '_', ' ', '_'])
+  })
+  it('vence sem precisar adivinhar espaço ou hífen', () => {
+    expect(status(play('A-B C', 'abc'))).toBe('won')
+  })
 })
